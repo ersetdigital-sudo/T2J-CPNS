@@ -32,7 +32,7 @@ const NAV = [
 function Brand() {
   return (
     <span className="hd font-extrabold text-lg tracking-tight">
-      T2J <span className="text-[#FFB020]">CPNS</span>
+      <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-[#FFB020]">CPNS</span>
       <span className="mt-0.5 block text-[11px] font-medium tracking-normal text-white/40">Panel Admin</span>
     </span>
   );

@@ -21,7 +21,7 @@ export function PesertaNav({ name, isAdmin }: { name: string; isAdmin: boolean }
     <header className="bg-[#0B1530] text-white sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <Link href="/dashboard" className="hd font-extrabold text-lg">
-          T2J <span className="text-[#FFB020]">CPNS</span>
+          <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-[#FFB020]">CPNS</span>
         </Link>
         <nav className="hidden md:flex items-center gap-1">
           {NAV.map((n) => (

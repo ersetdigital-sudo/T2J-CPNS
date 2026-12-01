@@ -47,7 +47,7 @@ export default async function HomePage() {
         <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur">
           <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <Link href="/" className="hd font-extrabold text-lg tracking-tight">
-              T2J <span className="text-blue">CPNS</span>
+              <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-blue">CPNS</span>
             </Link>
             <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
               <a href="#cara-main" className="hover:text-ink">Cara main</a>
@@ -427,7 +427,7 @@ export default async function HomePage() {
           <div className="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
             <div className="flex items-center gap-6">
               <span className="hd font-extrabold text-ink">
-                T2J <span className="text-blue">CPNS</span>
+                <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-blue">CPNS</span>
               </span>
               {!user && (
                 <>

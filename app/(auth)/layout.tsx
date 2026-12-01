@@ -34,8 +34,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         />
 
         <div className="relative">
-          <Link href="/" className="hd inline-flex items-baseline font-extrabold text-2xl tracking-tight">
-            T2J <span className="text-[#FFB020]">CPNS</span>
+          <Link href="/" className="hd inline-flex items-baseline gap-1.5 font-extrabold text-2xl tracking-tight">
+            <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-[#FFB020]">CPNS</span>
           </Link>
           <p className="mt-2 text-sm text-white/40">Simulasi CAT SKD CPNS</p>
         </div>
@@ -110,7 +110,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <main className="flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 lg:px-10">
           <Link href="/" className="hd font-extrabold text-xl lg:hidden">
-            T2J <span className="text-[#FFB020]">CPNS</span>
+            <img src="/logo.svg" alt="" className="mr-2 inline-block h-[1.5em] w-[1.5em] self-center align-[-0.35em]" />T2J <span className="text-[#FFB020]">CPNS</span>
           </Link>
           <Link
             href="/"
