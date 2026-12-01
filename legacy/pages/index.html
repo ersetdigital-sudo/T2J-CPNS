@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKD Ready — Simulasi CAT SKD CPNS</title>
+<style>
+:root{--ink:#0B1530;--blue:#1E4FD8;--acc:#FFB020;--bg:#F3F5FA}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.hd{font-family:"Plus Jakarta Sans",sans-serif}
+.nb{width:100%;aspect-ratio:1;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #d5dbe8;background:#fff}
+.nb.done{background:#16A34A;color:#fff;border-color:#16A34A}
+.nb.flag{background:var(--acc);color:#111;border-color:var(--acc)}
+.nb.cur{outline:3px solid var(--blue);outline-offset:1px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;border:1.5px solid #dfe4ef;border-radius:12px;background:#fff;transition:.15s}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:#EEF3FF}
+.opt b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#EEF1F7;font-family:"Plus Jakarta Sans"}
+.opt.sel b{background:var(--blue);color:#fff}
+.hidden{display:none!important}
+.qimg{max-width:100%;max-height:360px;border-radius:12px;border:1px solid #e3e8f2;margin-bottom:20px}
+.bar{height:10px;border-radius:99px;background:#E3E8F2;overflow:hidden}.bar>i{display:block;height:100%}
+</style>
+<script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-black.ttf") format("truetype"); font-style: normal; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../fonts/inter_24pt-blackitalic.ttf") format("truetype"); font-style: italic; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../fonts/plusjakartasans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }</style></head>
+<body>
+
+<!-- LANDING -->
+<section id="home" class="min-h-screen">
+  <div class="bg-[#0B1530] text-white">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="hd font-extrabold text-xl">SKD<span class="text-[#FFB020]">Ready</span></div>
+      <span class="text-sm text-white/60 hidden sm:block">Simulasi CAT SKD CPNS</span>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 pt-10 pb-24">
+      <p class="text-[#FFB020] font-semibold text-sm tracking-widest uppercase mb-4">Tryout SKD CPNS</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.05] mb-6 max-w-3xl">Latihan CAT seperti ujian aslinya.</h1>
+      <p class="text-white/70 text-lg max-w-xl">Pilih paket tryout, kerjakan dengan timer, dan skor langsung keluar setelah selesai.</p>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-6 -mt-12 pb-16">
+    <div id="paketList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- FORM -->
+<div id="form" class="hidden fixed inset-0 bg-black/50 grid place-items-center p-4 z-50">
+  <div class="bg-white rounded-2xl p-7 w-full max-w-md">
+    <h2 class="text-2xl font-extrabold mb-1" id="fTitle">Data Peserta</h2>
+    <p class="text-slate-500 text-sm mb-5" id="fInfo"></p>
+    <input id="nama" placeholder="Nama lengkap" class="w-full border rounded-xl px-4 py-3 mb-4">
+    <ul class="text-sm text-slate-600 space-y-1 mb-6 list-disc pl-5">
+      <li>Setiap pilihan jawaban punya nilai 0–5.</li>
+      <li>Ujian otomatis selesai saat waktu habis.</li>
+      <li>Gunakan Ragu-ragu untuk menandai soal yang ingin dicek ulang.</li>
+    </ul>
+    <div class="flex gap-3"><button onclick="closeForm()" class="flex-1 border rounded-xl py-3 font-semibold">Batal</button>
+    <button onclick="start()" class="flex-1 bg-[#1E4FD8] text-white rounded-xl py-3 font-bold">Mulai Ujian</button></div>
+  </div>
+</div>
+
+<!-- UJIAN -->
+<section id="exam" class="hidden min-h-screen">
+  <header class="bg-[#0B1530] text-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="hd font-extrabold">SKD<span class="text-[#FFB020]">Ready</span> <span id="pname" class="font-normal text-white/60 text-sm ml-2 hidden sm:inline"></span></div>
+      <div class="flex items-center gap-3">
+        <div id="timer" class="hd font-bold text-lg bg-white/10 px-4 py-1.5 rounded-lg tabular-nums">00:00</div>
+        <button onclick="confirmEnd()" class="bg-[#E5484D] px-4 py-2 rounded-lg font-semibold text-sm">Hentikan Ujian</button>
+      </div>
+    </div>
+  </header>
+  <div class="max-w-7xl mx-auto px-4 py-6 grid lg:grid-cols-[1fr_340px] gap-6">
+    <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+      <div class="flex items-center justify-between mb-5">
+        <div class="hd font-bold text-lg">Soal <span id="qno"></span> <span class="text-slate-400 font-medium">/ <span id="qtot"></span></span></div>
+        <span id="qcat" class="text-xs font-bold px-3 py-1 rounded-full bg-[#EEF3FF] text-[#1E4FD8]"></span>
+      </div>
+      <img id="qimg" class="qimg hidden" alt="Gambar soal">
+      <p id="qtext" class="text-lg leading-relaxed mb-6 whitespace-pre-line"></p>
+      <div id="opts" class="space-y-3"></div>
+      <div class="flex flex-wrap gap-3 justify-between mt-8">
+        <button onclick="go(cur-1)" class="border rounded-xl px-5 py-3 font-semibold">← Sebelumnya</button>
+        <button onclick="toggleFlag()" id="flagBtn" class="bg-[#FFB020] rounded-xl px-5 py-3 font-semibold">Ragu-ragu</button>
+        <button onclick="go(cur+1)" class="bg-[#1E4FD8] text-white rounded-xl px-5 py-3 font-semibold">Berikutnya →</button>
+      </div>
+    </div>
+    <aside class="bg-white rounded-2xl p-5 shadow-sm h-fit">
+      <div class="hd font-bold mb-3">Navigasi Soal</div>
+      <div class="flex gap-3 text-xs text-slate-500 mb-4"><span>🟩 Dijawab</span><span>🟨 Ragu</span><span>⬜ Kosong</span></div>
+      <div id="nav" class="grid grid-cols-8 lg:grid-cols-7 gap-1.5 max-h-[60vh] overflow-auto pr-1"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- HASIL -->
+<section id="result" class="hidden min-h-screen py-10 px-4">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-6">
+      <div class="hd font-extrabold text-xl mb-4">SKD<span class="text-[#FFB020]">Ready</span></div>
+      <p class="text-sm text-slate-500">Hasil Tryout</p>
+      <h2 id="rname" class="text-3xl font-extrabold"></h2>
+      <p id="rpaket" class="text-slate-500"></p>
+    </div>
+    <div class="bg-white rounded-3xl shadow-sm overflow-hidden mb-4">
+      <div id="rcats"></div>
+      <div class="bg-[#0B1530] text-white flex items-center justify-between px-6 py-5">
+        <span class="hd font-bold text-lg">Total</span>
+        <span class="hd font-extrabold text-4xl"><span id="rtotal"></span><span id="rmax" class="text-base font-medium text-white/50"></span></span>
+      </div>
+    </div>
+    <p id="rinfo" class="text-center text-sm text-slate-500 mb-6"></p>
+    <div class="flex justify-center"><button onclick="location.reload()" class="border bg-white rounded-xl px-6 py-3 font-bold">Kembali ke Beranda</button></div>
+  </div>
+</section>
+
+<script src="/assets/paket.js?v=3"></script>
+<script>
+const L='ABCDEFGH',KEY='skdready_sesi',DONE='skdready_selesai';
+const NM={TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'};
+const getDone=()=>{try{return JSON.parse(localStorage.getItem(DONE))||{}}catch(e){return{}}};
+let P=null,Q=[],ans=[],flags=[],cur=0,endAt=0,tick;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderPaket(){const ps=window.PAKET||[];$('paketList').innerHTML=ps.length?ps.map((p,i)=>{const c={};p.soal.forEach(q=>c[q.k||'Umum']=(c[q.k||'Umum']||0)+1);
+ return`<div class="bg-white rounded-2xl p-6 shadow-sm flex flex-col"><h3 class="font-extrabold text-xl mb-1">${esc(p.nama)}</h3><p class="text-slate-500 text-sm mb-4">${p.soal.length} soal • ${p.durasi} menit</p><div class="flex flex-wrap gap-2 mb-6">${Object.entries(c).map(([k,v])=>`<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EEF3FF] text-[#1E4FD8]">${esc(k)} ${v}</span>`).join('')}</div>${getDone()[p.id]?`<p class="text-sm font-semibold text-emerald-600 mb-2 mt-auto">✓ Sudah dikerjakan</p><button onclick="showDone('${p.id}')" class="hd border-2 border-[#0B1530] font-bold px-6 py-3 rounded-xl">Lihat Hasil</button>`:`<button onclick="openForm(${i})" class="hd mt-auto bg-[#FFB020] text-[#0B1530] font-bold px-6 py-3 rounded-xl hover:brightness-105">Mulai Tryout →</button>`}</div>`}).join(''):'<div class="bg-white rounded-2xl p-6">Belum ada paket tryout.</div>'}
+let pick_i=0;
+function openForm(i){if(getDone()[PAKET[i].id])return showDone(PAKET[i].id);pick_i=i;const p=PAKET[i];$('fTitle').textContent=p.nama;$('fInfo').textContent=p.soal.length+' soal • '+p.durasi+' menit';$('form').classList.remove('hidden')}
+function closeForm(){$('form').classList.add('hidden')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({pid:P.id,n:Q.length,ans,flags,cur,endAt,nama:$('nama').value}))}catch(e){}}
+function enter(){$('pname').textContent=$('nama').value;$('qtot').textContent=Q.length;closeForm();$('home').classList.add('hidden');$('exam').classList.remove('hidden');
+  tick=setInterval(timer,500);timer();renderNav();go(cur)}
+function start(){if(!$('nama').value.trim())return alert('Isi nama dulu ya.');P=PAKET[pick_i];if(getDone()[P.id])return showDone(P.id);Q=P.soal;ans=Array(Q.length).fill(null);flags=Array(Q.length).fill(false);cur=0;endAt=Date.now()+P.durasi*60000;enter()}
+function resume(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return;P=(window.PAKET||[]).find(p=>p.id===d.pid);if(!P||P.soal.length!==d.n){localStorage.removeItem(KEY);return}Q=P.soal;({ans,flags,cur,endAt}=d);$('nama').value=d.nama||'';enter()}catch(e){}}
+function timer(){const s=Math.max(0,Math.round((endAt-Date.now())/1000));const h=s/3600|0,m=(s%3600)/60|0;$('timer').textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('timer').style.background=s<300?'#E5484D':'';if(s<=0)finish()}
+function renderNav(){$('nav').innerHTML=Q.map((_,i)=>`<button class="nb ${ans[i]!=null?'done':''} ${flags[i]?'flag':''} ${i==cur?'cur':''}" onclick="go(${i})">${i+1}</button>`).join('')}
+function go(i){if(i<0||i>=Q.length)return;cur=i;const q=Q[i];$('qno').textContent=i+1;$('qcat').textContent=q.k||'';$('qcat').classList.toggle('hidden',!q.k);$('qtext').textContent=q.q;
+  if(q.img){$('qimg').src=q.img;$('qimg').classList.remove('hidden')}else $('qimg').classList.add('hidden');
+  $('opts').innerHTML=q.o.map((o,j)=>`<button class="opt ${ans[i]===j?'sel':''}" onclick="pick(${j})"><b>${L[j]}</b><span class="pt-1">${o.img?`<img src="${esc(o.img)}" class="max-h-40 rounded-lg mb-1">`:''}${esc(o.t)}</span></button>`).join('');
+  $('flagBtn').textContent=flags[i]?'Batal Ragu':'Ragu-ragu';renderNav();save();window.scrollTo({top:0})}
+function pick(j){ans[cur]=j;go(cur)}
+function toggleFlag(){flags[cur]=!flags[cur];go(cur)}
+function confirmEnd(){const k=ans.filter(a=>a==null).length;if(confirm(k?`Masih ada ${k} soal kosong. Yakin selesai?`:'Yakin mengakhiri ujian?'))finish()}
+function finish(){clearInterval(tick);try{localStorage.removeItem(KEY)}catch(e){}
+  const sc={},mx={};let tot=0,max=0;Q.forEach((q,i)=>{const k=q.k||'Umum',best=Math.max(...q.o.map(o=>+o.s||0)),v=ans[i]!=null?(+q.o[ans[i]].s||0):0;sc[k]=(sc[k]||0)+v;mx[k]=(mx[k]||0)+best;tot+=v;max+=best});
+  const r={nama:$('nama').value||'Peserta',paket:P.nama||'',sc,mx,tot,max,dijawab:ans.filter(a=>a!=null).length,n:Q.length,waktu:Date.now()};
+  const d=getDone();d[P.id]=r;try{localStorage.setItem(DONE,JSON.stringify(d))}catch(e){}
+  showResult(r)}
+function showDone(id){const r=getDone()[id];if(r)showResult(r)}
+function showResult(r){closeForm();['home','exam'].forEach(x=>$(x).classList.add('hidden'));$('result').classList.remove('hidden');
+  $('rname').textContent=r.nama;$('rpaket').textContent=r.paket;$('rtotal').textContent=r.tot;$('rmax').textContent=' / '+r.max;
+  $('rinfo').textContent=`${r.dijawab}/${r.n} soal dijawab • ${new Date(r.waktu).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}`;
+  const ks=['TWK','TIU','TKP'].filter(k=>k in r.sc).concat(Object.keys(r.sc).filter(k=>!['TWK','TIU','TKP'].includes(k)));
+  $('rcats').innerHTML=ks.map(k=>`<div class="flex items-center justify-between gap-4 px-6 py-5 border-b border-slate-100"><div><div class="hd font-bold text-lg">${esc(k)}</div><div class="text-sm text-slate-500">${esc(NM[k]||'')}</div></div><div class="hd font-extrabold text-3xl whitespace-nowrap">${r.sc[k]}<span class="text-base font-medium text-slate-400"> / ${r.mx[k]}</span></div></div>`).join('');window.scrollTo({top:0})}
+renderPaket();resume();
+</script>
+
+</body></html>

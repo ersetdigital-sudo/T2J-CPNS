@@ -1,0 +1,37 @@
+{
+  "name": "skdready",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:parser": "node --experimental-strip-types --no-warnings --conditions=react-server scripts/test-parser.mjs",
+    "test:queries": "node --experimental-strip-types --no-warnings --conditions=react-server --import ./scripts/alias-register.mjs --env-file=.env.test.local scripts/test-admin-queries.mjs",
+    "test:db": "node --env-file=.env.test.local scripts/test-media-import.mjs && node --env-file=.env.test.local scripts/test-admin-crud.mjs && node --env-file=.env.test.local scripts/test-scheduling.mjs && node --env-file=.env.test.local scripts/test-rbac-escalation.mjs && node --env-file=.env.test.local scripts/test-audit-policy.mjs && node --env-file=.env.test.local scripts/test-rate-limit.mjs",
+    "test:concurrent": "node --env-file=.env.test.local scripts/test-concurrent.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "exceljs": "^4.4.0",
+    "motion": "14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

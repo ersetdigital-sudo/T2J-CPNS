@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Soal — SKDReady</title>
+<meta name="robots" content="noindex">
+<style>
+body{font-family:Inter,sans-serif;background:#F3F5FA;color:#0B1530}
+h1,h2,h3,.hd{font-family:"Plus Jakarta Sans",sans-serif}
+.inp{width:100%;border:1.5px solid #dfe4ef;border-radius:10px;padding:10px 12px;background:#fff}
+.inp:focus{outline:none;border-color:#1E4FD8}
+.btn{border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.pk{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px}
+.pk.on{background:#1E4FD8;color:#fff}
+.qi{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+.qi:hover{background:#F3F5FA}.qi.on{background:#EEF3FF;color:#1E4FD8;font-weight:600}
+.hidden{display:none!important}
+</style>
+<script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-black.ttf") format("truetype"); font-style: normal; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url("../../fonts/inter_24pt-blackitalic.ttf") format("truetype"); font-style: italic; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }</style></head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:999;background:#0B1530;display:grid;place-items:center;padding:16px">
+  <form onsubmit="cekPin(event)" class="bg-white rounded-2xl p-7 w-full max-w-sm text-center">
+    <div class="hd font-extrabold text-xl mb-1">SKD<span class="text-[#FFB020]">Ready</span> Admin</div>
+    <p class="text-slate-500 text-sm mb-5">Masukkan PIN untuk membuka panel admin.</p>
+    <input id="pin" type="password" autocomplete="off" class="inp text-center text-lg tracking-[.3em] mb-2" placeholder="PIN" autofocus="">
+    <p id="pinErr" class="text-red-600 text-sm h-5"></p>
+    <button class="btn w-full bg-[#1E4FD8] text-white !py-3 mt-2">Masuk</button>
+  </form>
+</div>
+<script>
+document.documentElement.style.overflow='hidden';
+// Ganti PIN: isi PIN_HASH dengan SHA-256 dari PIN baru.
+const PIN_HASH='355e71a939091762179e7edf40479e467a2de3ed03a76ad98ad72d54c147452f';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function cekPin(e){e.preventDefault();if(await sha(document.getElementById('pin').value.trim())===PIN_HASH){sessionStorage.setItem('skdready_admin_ok',PIN_HASH);(document.getElementById('gate').remove(),document.documentElement.style.overflow='',localStorage.getItem('skdready_guide_seen')||setTimeout(()=>panduan(1),50))}else{document.getElementById('pinErr').textContent='PIN salah.';document.getElementById('pin').value=''}}
+if(sessionStorage.getItem('skdready_admin_ok')===PIN_HASH)(document.getElementById('gate').remove(),document.documentElement.style.overflow='',localStorage.getItem('skdready_guide_seen')||setTimeout(()=>panduan(1),50));
+</script>
+<header class="bg-[#0B1530] text-white">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="hd font-extrabold text-lg">SKD<span class="text-[#FFB020]">Ready</span> <span class="font-medium text-white/60 text-sm ml-2">Panel Admin Soal</span></div>
+    <div class="flex flex-wrap gap-2">
+      <button class="btn bg-white/10" onclick="panduan(1)">📖 Panduan</button>
+      <label class="btn bg-white/10 cursor-pointer">Impor file<input type="file" accept=".js,.json" class="hidden" onchange="impor(this)"></label>
+      <button class="btn bg-white/10" onclick="resetPublik()">Muat ulang dari web</button>
+      <button class="btn bg-white/10" onclick="sessionStorage.removeItem('skdready_admin_ok');location.reload()">Keluar</button>
+      <button class="btn bg-[#FFB020] text-[#0B1530]" onclick="ekspor()">⬇ Ekspor paket.js</button>
+    </div>
+  </div>
+</header>
+<div class="max-w-7xl mx-auto px-4 pt-4">
+  <div class="bg-[#FFF7E6] border border-[#FFD98A] text-sm rounded-xl px-4 py-3">Perubahan tersimpan otomatis di browser ini sebagai draf. Setelah selesai, klik <b>Ekspor paket.js</b> lalu kirim file tersebut ke admin web untuk dipasang. <span id="status" class="text-slate-500"></span></div>
+</div>
+
+
+<div id="guide" class="hidden fixed inset-0 bg-black/50 z-50 p-4 overflow-auto" onclick="if(event.target===this)panduan(0)">
+ <div class="bg-white rounded-2xl max-w-2xl mx-auto my-6 p-6 md:p-8 text-sm leading-relaxed">
+  <div class="flex justify-between items-center mb-4"><h2 class="hd font-extrabold text-xl">Panduan Admin</h2><button class="btn border" onclick="panduan(0)">Tutup ✕</button></div>
+  <h3 class="hd font-bold mt-4 mb-1">1. Mengatur paket</h3>
+  <ul class="list-disc pl-5 space-y-1"><li><b>+ Paket</b> untuk menambah paket baru.</li><li>Ubah <b>Nama paket</b> dan <b>Durasi (menit)</b> di kolom kiri.</li><li><b>Duplikat</b> untuk menyalin paket (misal TO1 jadi TO2), <b>Hapus</b> untuk menghapus.</li></ul>
+  <h3 class="hd font-bold mt-4 mb-1">2. Mengedit soal</h3>
+  <ul class="list-disc pl-5 space-y-1"><li>Klik nomor soal di kolom <b>Soal</b>, lalu edit di bagian kanan.</li><li><b>Kategori</b>: tulis TWK, TIU, atau TKP.</li><li><b>Gambar soal</b>: klik Upload gambar atau tempel link gambar.</li><li>Isi <b>pilihan jawaban</b> dan <b>nilainya (0–5)</b> di kotak kanan tiap pilihan. <b>+ Opsi</b> menambah pilihan, <b>✕</b> menghapus.</li><li><b>+ Soal</b> menambah soal setelah soal yang dibuka. <b>↑ ↓</b> memindah urutan.</li></ul>
+  <div class="bg-[#EEF3FF] rounded-xl px-4 py-3 mt-3"><b>Aturan nilai:</b> TWK &amp; TIU benar = 5, salah = 0. TKP tiap pilihan bernilai 1–5.</div>
+  <h3 class="hd font-bold mt-4 mb-1">3. Menyimpan &amp; mengirim soal</h3>
+  <ol class="list-decimal pl-5 space-y-1"><li>Perubahan tersimpan otomatis sebagai draf di browser ini.</li><li>Setelah selesai, klik <b>⬇ Ekspor paket.js</b>.</li><li>Kirim file <b>paket.js</b> ke admin web lewat WhatsApp.</li><li>Setelah dipasang, soal baru tampil untuk peserta.</li></ol>
+  <h3 class="hd font-bold mt-4 mb-1">4. Penting</h3>
+  <ul class="list-disc pl-5 space-y-1"><li>Draf hanya ada di browser ini. Ganti perangkat atau hapus data browser = draf hilang. <b>Selalu ekspor setelah mengedit.</b></li><li><b>Impor file</b> untuk melanjutkan dari file paket.js di perangkat lain.</li><li><b>Muat ulang dari web</b> mengganti draf dengan soal yang sedang tayang. Draf yang belum diekspor akan hilang.</li><li>Gunakan gambar secukupnya agar web tetap ringan.</li><li>Peserta hanya bisa mengerjakan 1 kali per paket di setiap perangkat.</li><li>Jangan bagikan PIN admin ke peserta. Klik <b>Keluar</b> setelah selesai.</li></ul>
+ </div>
+</div>
+<script>function panduan(v){document.getElementById('guide').classList.toggle('hidden',!v);if(v)localStorage.setItem('skdready_guide_seen','1')}</script>
+<main class="max-w-7xl mx-auto px-4 py-5 grid lg:grid-cols-[240px_260px_1fr] gap-5">
+  <!-- PAKET -->
+  <section class="bg-white rounded-2xl p-4 shadow-sm h-fit">
+    <div class="flex justify-between items-center mb-3"><h2 class="hd font-bold">Paket Tryout</h2><button class="btn bg-[#1E4FD8] text-white !py-1.5" onclick="addPaket()">+ Paket</button></div>
+    <div id="paketList" class="space-y-1 mb-4"></div>
+    <div id="paketEdit" class="border-t pt-4 space-y-3">
+      <label class="block text-xs font-semibold text-slate-500">Nama paket<input id="pNama" class="inp mt-1" oninput="setP('nama',this.value)"></label>
+      <label class="block text-xs font-semibold text-slate-500">Durasi (menit)<input id="pDur" type="number" min="1" class="inp mt-1" oninput="setP('durasi',+this.value||1)"></label>
+      <div class="flex gap-2"><button class="btn border flex-1" onclick="dupPaket()">Duplikat</button><button class="btn border text-red-600 flex-1" onclick="delPaket()">Hapus</button></div>
+    </div>
+  </section>
+
+  <!-- DAFTAR SOAL -->
+  <section class="bg-white rounded-2xl p-4 shadow-sm h-fit">
+    <div class="flex justify-between items-center mb-3"><h2 class="hd font-bold">Soal <span id="qCount" class="text-slate-400 font-medium"></span></h2><button class="btn bg-[#1E4FD8] text-white !py-1.5" onclick="addSoal()">+ Soal</button></div>
+    <div id="soalList" class="max-h-[70vh] overflow-auto space-y-0.5"></div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="editor" class="bg-white rounded-2xl p-5 md:p-6 shadow-sm h-fit">
+    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+      <h2 class="hd font-bold text-lg">Soal nomor <span id="eNo"></span></h2>
+      <div class="flex gap-2"><button class="btn border" onclick="moveSoal(-1)">↑</button><button class="btn border" onclick="moveSoal(1)">↓</button><button class="btn border text-red-600" onclick="delSoal()">Hapus soal</button></div>
+    </div>
+    <label class="block text-xs font-semibold text-slate-500 mb-3">Kategori (misal TWK, TIU, TKP)
+      <input id="eK" class="inp mt-1" list="kats" oninput="setQ('k',this.value)"><datalist id="kats"><option>TWK</option><option>TIU</option><option>TKP</option></datalist></label>
+    <label class="block text-xs font-semibold text-slate-500 mb-3">Teks soal<textarea id="eQ" rows="4" class="inp mt-1" oninput="setQ('q',this.value)"></textarea></label>
+    <div class="text-xs font-semibold text-slate-500 mb-1">Gambar soal (opsional)</div>
+    <div class="flex flex-wrap gap-2 items-center mb-2">
+      <label class="btn border cursor-pointer">Upload gambar<input type="file" accept="image/*" class="hidden" onchange="upImg(this,-1)"></label>
+      <input id="eImgUrl" class="inp flex-1 min-w-[200px]" placeholder="atau tempel link gambar (https://...)" onchange="setQ('img',this.value.trim());renderEditor()">
+      <button class="btn border" onclick="setQ('img','');renderEditor()">Hapus gambar</button>
+    </div>
+    <img id="eImg" class="hidden max-h-56 rounded-xl border mb-4">
+    <div class="flex justify-between items-center mt-4 mb-2"><div class="text-xs font-semibold text-slate-500">Pilihan jawaban &amp; bobot nilai (0–5)</div><button class="btn border !py-1" onclick="addOpt()">+ Opsi</button></div>
+    <div id="eOpts" class="space-y-2"></div>
+  </section>
+</main>
+
+<script src="/assets/paket.js?v=3"></script>
+<script>
+const KEY='skdready_admin_draft',L='ABCDEFGH';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D,pi=0,qi=0;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(D))D=JSON.parse(JSON.stringify(window.PAKET||[]));
+const newSoal=()=>({k:'',q:'',img:'',o:[1,2,3,4,5].map(s=>({t:'',s}))});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));$('status').textContent='Draf tersimpan '+new Date().toLocaleTimeString('id')}catch(e){$('status').textContent='⚠ Draf terlalu besar untuk disimpan di browser (kurangi gambar upload). Segera ekspor.'}}
+const P=()=>D[pi],S=()=>P()&&P().soal[qi];
+function render(){renderPaket();renderSoal();renderEditor()}
+function renderPaket(){$('paketList').innerHTML=D.map((p,i)=>`<button class="pk ${i==pi?'on':''}" onclick="pi=${i};qi=0;render()"><div class="font-semibold text-sm">${esc(p.nama)||'(tanpa nama)'}</div><div class="text-xs opacity-70">${p.soal.length} soal • ${p.durasi} mnt</div></button>`).join('')||'<p class="text-sm text-slate-500">Belum ada paket.</p>';
+  $('paketEdit').classList.toggle('hidden',!P());if(P()){$('pNama').value=P().nama;$('pDur').value=P().durasi}}
+function renderSoal(){if(!P()){$('soalList').innerHTML='';$('qCount').textContent='';return}$('qCount').textContent='('+P().soal.length+')';
+  $('soalList').innerHTML=P().soal.map((q,i)=>`<div class="qi ${i==qi?'on':''}" onclick="qi=${i};render()"><b class="w-7 shrink-0">${i+1}.</b>${q.k?`<span class="text-[10px] px-1.5 rounded bg-slate-100">${esc(q.k)}</span>`:''}<span class="truncate">${q.img?'🖼 ':''}${esc(q.q)||'<i class=text-slate-400>(kosong)</i>'}</span></div>`).join('')}
+function renderEditor(){const q=S();$('editor').classList.toggle('hidden',!q);if(!q)return;$('eNo').textContent=qi+1;$('eK').value=q.k||'';$('eQ').value=q.q||'';
+  $('eImgUrl').value=q.img&&!q.img.startsWith('data:')?q.img:'';if(q.img){$('eImg').src=q.img;$('eImg').classList.remove('hidden')}else $('eImg').classList.add('hidden');
+  $('eOpts').innerHTML=q.o.map((o,j)=>`<div class="flex gap-2 items-center"><b class="w-8 h-10 grid place-items-center rounded-lg bg-slate-100 shrink-0">${L[j]}</b><input class="inp" value="${esc(o.t)}" placeholder="Teks pilihan ${L[j]}" oninput="S().o[${j}].t=this.value;save()"><select class="inp !w-20 shrink-0" onchange="S().o[${j}].s=+this.value;save()">${[0,1,2,3,4,5].map(v=>`<option ${v==o.s?'selected':''}>${v}</option>`).join('')}</select><button class="btn border text-red-600 shrink-0" onclick="delOpt(${j})">✕</button></div>`).join('')}
+function setP(k,v){P()[k]=v;save();renderPaket()}
+function setQ(k,v){S()[k]=v;save();renderSoal()}
+function addPaket(){D.push({id:'to'+Date.now(),nama:'Paket Tryout '+(D.length+1),durasi:100,soal:[newSoal()]});pi=D.length-1;qi=0;save();render()}
+function dupPaket(){const c=JSON.parse(JSON.stringify(P()));c.id='to'+Date.now();c.nama+=' (salinan)';D.splice(pi+1,0,c);pi++;save();render()}
+function delPaket(){if(!confirm('Hapus paket "'+P().nama+'" beserta semua soalnya?'))return;D.splice(pi,1);pi=Math.max(0,pi-1);qi=0;save();render()}
+function addSoal(){if(!P())return;const k=S()?S().k:'';P().soal.splice(qi+1,0,Object.assign(newSoal(),{k}));qi++;save();render();$('eQ').focus()}
+function delSoal(){if(!confirm('Hapus soal nomor '+(qi+1)+'?'))return;P().soal.splice(qi,1);qi=Math.max(0,Math.min(qi,P().soal.length-1));save();render()}
+function moveSoal(d){const s=P().soal,j=qi+d;if(j<0||j>=s.length)return;[s[qi],s[j]]=[s[j],s[qi]];qi=j;save();render()}
+function addOpt(){if(S().o.length>=8)return;S().o.push({t:'',s:0});save();renderEditor()}
+function delOpt(j){if(S().o.length<=2)return alert('Minimal 2 pilihan jawaban.');S().o.splice(j,1);save();renderEditor()}
+function upImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=900,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S().img=c.toDataURL('image/jpeg',0.8);save();render()};im.src=r.result};r.readAsDataURL(f);inp.value=''}
+function ekspor(){const txt='// File paket tryout. Dibuat dari halaman /admin. Ganti file ini dengan hasil ekspor admin.\nwindow.PAKET = '+JSON.stringify(D,null,1)+';\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='paket.js';a.click()}
+function impor(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const j=t.slice(t.indexOf('['),t.lastIndexOf(']')+1);const d=JSON.parse(j);if(!Array.isArray(d))throw 0;if(!confirm('Ganti draf sekarang dengan isi file ini?'))return;D=d;pi=0;qi=0;save();render()}catch(e){alert('File tidak valid.')}});inp.value=''}
+function resetPublik(){if(!confirm('Buang draf dan muat ulang soal dari web yang sedang tayang?'))return;D=JSON.parse(JSON.stringify(window.PAKET||[]));pi=0;qi=0;save();render()}
+render();
+</script>
+
+</body></html>
